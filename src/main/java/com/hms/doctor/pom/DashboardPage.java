@@ -14,6 +14,9 @@ public class DashboardPage {
 	@FindBy(xpath = "//span[text()='Bed Allotment']")
 	private WebElement bedAllotmentLink;
 	
+	@FindBy(xpath = "//span[text()='Report']")
+	private WebElement reportLink;
+	
 
 	@FindBy(xpath = "//a[contains(@href,'login/logout')]")
 	private WebElement logoutBtn;
@@ -29,6 +32,10 @@ public class DashboardPage {
 	
 	public void setBedAllotmentLink() {
 		bedAllotmentLink.click();
+	}
+	
+	public void setReportLink() {
+		reportLink.click();
 	}
 	
 	public void setLogOut() {
