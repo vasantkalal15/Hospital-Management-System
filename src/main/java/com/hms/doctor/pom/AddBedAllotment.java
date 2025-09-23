@@ -24,7 +24,6 @@ public class AddBedAllotment {
 	@FindBy(xpath = "//td[text()='22']")
 	private WebElement selectBedAllotDate;
 	
-	
 	@FindBy(xpath = "//input[@name='discharge_timestamp']")
 	private WebElement selectDropdownDischargeDate;
 	
@@ -58,23 +57,15 @@ public class AddBedAllotment {
 	}
 	
 	public void SelectDropDownAllotDate() {
-		
-		
-			selectDropdownAllotDate.click();
-		
-		
+		selectDropdownAllotDate.click();
 	}
 	
 	public void SelectBedAllotDate() {
 		selectBedAllotDate.click();
 	}
 	
-	
 	public void SelectDropDownDischargeDate() {
-		
-			selectDropdownDischargeDate.click();
-		
-		
+		selectDropdownDischargeDate.click();
 	}
 	
 	public void ChangeMonthLink() {
