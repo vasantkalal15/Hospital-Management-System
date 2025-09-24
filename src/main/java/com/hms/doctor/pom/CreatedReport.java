@@ -5,6 +5,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.Select;
+import org.testng.Assert;
+import org.testng.Reporter;
 
 public class CreatedReport {
 	
@@ -20,6 +22,9 @@ public class CreatedReport {
 	@FindBy(id = "field-1")
 	private WebElement selectDatePicker;
 	
+	@FindBy(xpath = "//h3[text()='Add Report']")
+	private WebElement onClick;
+	
 	@FindBy(xpath = "//td[@class='active day']")
 	private WebElement selectCurrentDate;
 	
@@ -29,11 +34,17 @@ public class CreatedReport {
 	@FindBy(xpath = "//input[@class='btn btn-success']")
 	private WebElement repoDetailSubmitBtn;
 	
+	@FindBy(xpath = "//div[text()='Report Info Saved Successfuly']")
+	private WebElement createReportSuccess;
+	
 	public CreatedReport(WebDriver driver) {
 		
 		PageFactory.initElements(driver, this);
 		
 	}
+	
+	
+	
 	
 	public void setAddReportBtn() {
 		addReportBtn.click();
@@ -56,6 +67,10 @@ public class CreatedReport {
 		selectCurrentDate.click();
 	}
 	
+	public void setOnClick() {
+		onClick.click();
+	}
+	
 	public void setSelectPatientsID() {
 		Select s=new Select(selectPatient);
 		s.selectByVisibleText("soni");
@@ -63,6 +78,13 @@ public class CreatedReport {
 	
 	public void setRepoDetailSubmitBtn() {
 		repoDetailSubmitBtn.click();
+	}
+	
+	public void setCreateReportSuccess(String expectedMsg) {
+		String createReportMsg=createReportSuccess.getText();
+		Reporter.log(createReportMsg,true);
+		
+		Assert.assertEquals(createReportMsg, expectedMsg,"Report Info Saved Is Not Successfuly");
 	}
 
 }

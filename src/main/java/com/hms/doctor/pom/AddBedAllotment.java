@@ -5,6 +5,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.Select;
+import org.testng.Assert;
 import org.testng.Reporter;
 
 public class AddBedAllotment {
@@ -14,6 +15,9 @@ public class AddBedAllotment {
 	
 	@FindBy(xpath = "//select[@name='bed_id']")
 	private WebElement selectBedNumber;
+	
+	@FindBy(xpath = "//h3[text()='Add Bed Allotment']")
+	private WebElement onClick;
 	
 	@FindBy(xpath = "//select[@name='patient_id']")
 	private WebElement selectPatientID;
@@ -39,6 +43,10 @@ public class AddBedAllotment {
 	@FindBy(xpath = "//input[@class='btn btn-success']")
 	private WebElement submitBedAllotmentDetail;
 	
+	@FindBy(xpath = "//div[text()='Bed Allotment Info Saved Successfuly']")
+	private WebElement bedAllotmentSuccessfullMsg;
+	
+	
 	public AddBedAllotment(WebDriver driver) {
 		
 		PageFactory.initElements(driver, this);
@@ -49,6 +57,10 @@ public class AddBedAllotment {
 	public void SelectBedNumber() {
 		Select s=new Select(selectBedNumber);
 		s.selectByIndex(2);
+	}
+	
+	public void OnClick() {
+		onClick.click();
 	}
 	
 	public void SelectPatientID() {
@@ -86,6 +98,14 @@ public class AddBedAllotment {
 	
 	public void AddBedAllotmentBtn() {
 		addBedAllotmentBtn.click();
+	}
+	
+	public void BedAllotmentSuccMeg(String expectedMsg) {
+		String succMsg=bedAllotmentSuccessfullMsg.getText();
+		Reporter.log(succMsg,true);
+		
+		Assert.assertEquals(succMsg, expectedMsg,"Bed Allotment Info Saved Successfuly is mismatch");
+		
 	}
 	
 	

@@ -23,15 +23,18 @@ public class BedAllotmentModule  extends BaseClass{
 		
 		AddBedAllotment abd=new AddBedAllotment(driver);
 		abd.AddBedAllotmentBtn();
+		abd.OnClick();
 		
 		//abd.getSelectBedNumber()
 		abd.SelectBedNumber();Thread.sleep(2000);
 		
 		abd.SelectPatientID();Thread.sleep(2000);
+		abd.OnClick();
 		
 		abd.SelectDropDownAllotDate();Thread.sleep(2000);
 		
 		abd.SelectBedAllotDate();Thread.sleep(2000);
+		abd.OnClick();
 		
 		abd.SelectDropDownDischargeDate();Thread.sleep(2000);
 		
@@ -40,8 +43,11 @@ public class BedAllotmentModule  extends BaseClass{
 		abd.SelectNewMonth();Thread.sleep(2000);
 		
 		abd.SelectBedDischargeDate();Thread.sleep(2000);
+		abd.OnClick();
 		
 		abd.SubmitBedAllotmentDetail();Thread.sleep(2000);
+		
+		abd.BedAllotmentSuccMeg("Bed Allotment Info Saved Successfuly");
 	}
 
 }

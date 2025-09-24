@@ -3,15 +3,15 @@
 <suite name="Failed suite [Suite]">
   <test thread-count="5" name="Test(failed)">
     <classes>
-      <class name="com.hms.testscript.ReportModule">
+      <class name="com.hms.testscript.AppointmentModule">
         <methods>
           <include name="closeBrowser"/>
-          <include name="CreatedReport"/>
           <include name="loginBrowser"/>
+          <include name="addAppointment"/>
           <include name="openBrowser"/>
           <include name="logoutBrowser"/>
         </methods>
-      </class> <!-- com.hms.testscript.ReportModule -->
+      </class> <!-- com.hms.testscript.AppointmentModule -->
     </classes>
   </test> <!-- Test(failed) -->
 </suite> <!-- Failed suite [Suite] -->

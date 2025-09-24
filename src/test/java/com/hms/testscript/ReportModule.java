@@ -23,8 +23,10 @@ public class ReportModule extends BaseClass {
 		cr.setDescriptionTbx();Thread.sleep(2000);
 		cr.setSelectDatePicker();Thread.sleep(2000);
 		cr.setSelectCurrentDate();Thread.sleep(2000);
+		cr.setOnClick();
 		cr.setSelectPatientsID();Thread.sleep(2000);
 		cr.setRepoDetailSubmitBtn();Thread.sleep(2000);
+		cr.setCreateReportSuccess("Report Info Saved Successfuly");
 		
 	}
 	
